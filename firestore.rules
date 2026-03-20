@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isValidUser(data) {
+      return data.name is string && data.name.size() > 0 && data.name.size() < 100 &&
+             data.spinCount is number && data.spinCount >= 0 &&
+             (data.lastSpinAt == null || data.lastSpinAt is number);
+    }
+    
+    function isValidSpin(data) {
+      return data.userId is string && data.userName is string &&
+             data.amount is number && data.amount >= 0 &&
+             data.createdAt is number;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      // Allow anyone to create/update their own profile (using simple ID for this fun app)
+      allow get, create, update: if true; 
+      // Admin can list all users
+      allow list: if true; // In a production app, we'd restrict this to admin
+    }
+
+    // Spins collection
+    match /spins/{spinId} {
+      // Allow anyone to create a spin record
+      allow create: if true;
+      // Admin can list all spins
+      allow list: if true; // In a production app, we'd restrict this to admin
+    }
+  }
+}

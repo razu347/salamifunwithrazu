@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Stores user information and spin limits.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "User's full name." },
+        "mobile": { "type": "string", "description": "User's mobile number (bKash/Nagad/Rocket)." },
+        "spinCount": { "type": "number", "description": "Number of spins performed." },
+        "lastSpinAt": { "type": "number", "description": "Timestamp of the last spin." }
+      },
+      "required": ["name", "spinCount"]
+    },
+    "Spin": {
+      "title": "Spin",
+      "description": "Stores each spin result.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "ID of the user who spun." },
+        "userName": { "type": "string", "description": "Name of the user." },
+        "amount": { "type": "number", "description": "Amount won in the spin." },
+        "mobile": { "type": "string", "description": "Mobile number for payment." },
+        "createdAt": { "type": "number", "description": "Timestamp of the spin." }
+      },
+      "required": ["userId", "userName", "amount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile and spin tracking."
+    },
+    "/spins/{spinId}": {
+      "schema": "Spin",
+      "description": "Log of all spins for admin review."
+    }
+  }
+}
